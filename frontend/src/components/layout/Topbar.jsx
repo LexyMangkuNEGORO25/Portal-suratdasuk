@@ -75,10 +75,10 @@ export default function Topbar({ onOpenMenu }) {
     toast.success('Data demo berhasil dipulihkan ke kondisi awal.')
   }
 
-  function handleLogout() {
+  async function handleLogout() {
     data.logActivity('Logout dari sistem', 'Autentikasi', `${user.name} keluar dari Portal Satu Pintu.`)
     setOpenPanel(null)
-    logout()
+    await logout()
     navigate('/login', { replace: true })
   }
 

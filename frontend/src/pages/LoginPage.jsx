@@ -9,20 +9,18 @@ import {
   Eye,
   EyeOff,
   HeartPulse,
+  Loader2,
   LockKeyhole,
+  Mail,
   ShieldCheck,
   Sparkles,
-  UserRound,
   Users,
   Wallet,
 } from 'lucide-react'
 import BrandLogo from '../components/ui/BrandLogo'
 import Button from '../components/ui/Button'
-import { DEMO_CLUSTER_ACCOUNTS, DEMO_ROLES } from '../data/demoAccounts'
-import { CLUSTERS } from '../data/clusters'
-import { getRoleLabel } from '../data/roles'
+import { DEMO_ROLES } from '../data/demoAccounts'
 import useAuth from '../hooks/useAuth'
-import useData from '../hooks/useData'
 import useToast from '../hooks/useToast'
 import { formatLongDate } from '../utils/format'
 
@@ -43,47 +41,28 @@ const ROLE_ICON_STYLES = {
 }
 
 export default function LoginPage() {
-  const { user, login } = useAuth()
-  const data = useData()
+  const { user, login, isLoading } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
 
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('admin123')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [activeRole, setActiveRole] = useState('admin')
-  const [selectedCluster, setSelectedCluster] = useState('K1')
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
+  if (isLoading) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-slate-50">
+        <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
+          <Loader2 size={18} className="animate-spin text-brand-600" />
+          Memeriksa sesi...
+        </div>
+      </div>
+    )
+  }
+
   if (user) return <Navigate to="/dashboard" replace />
-
-  function pickDemo(role) {
-    const demo = DEMO_ROLES.find((item) => item.role === role)
-    if (!demo) return
-    setActiveRole(role)
-    if (role === 'kepala_klaster') {
-      const clusterAccount =
-        DEMO_CLUSTER_ACCOUNTS.find((item) => item.clusterId === selectedCluster) ||
-        DEMO_CLUSTER_ACCOUNTS[0]
-      setUsername(clusterAccount.username)
-      setPassword(clusterAccount.password)
-    } else {
-      setUsername(demo.username)
-      setPassword(demo.password)
-    }
-    setError('')
-  }
-
-  function pickCluster(clusterId) {
-    setSelectedCluster(clusterId)
-    setActiveRole('kepala_klaster')
-    const account = DEMO_CLUSTER_ACCOUNTS.find((item) => item.clusterId === clusterId)
-    if (account) {
-      setUsername(account.username)
-      setPassword(account.password)
-    }
-    setError('')
-  }
 
   function handleManualChange(setter) {
     return (event) => {
@@ -92,28 +71,27 @@ export default function LoginPage() {
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    const account = data.users.find(
-      (item) => item.username.toLowerCase() === username.trim().toLowerCase(),
-    )
-    if (!account || account.password !== password) {
-      setError('Username atau password tidak sesuai. Gunakan salah satu akun demo di samping.')
+    setError('')
+
+    const trimmedEmail = email.trim()
+    if (!trimmedEmail || !password) {
+      setError('Email dan password wajib diisi.')
       return
     }
-    if (account.status !== 'aktif') {
-      setError('Akun ini sedang nonaktif. Silakan gunakan akun demo lain.')
-      return
+
+    setSubmitting(true)
+    try {
+      const loggedInUser = await login({ email: trimmedEmail, password })
+      const firstName = loggedInUser?.name?.split(',')[0] || 'pengguna'
+      toast.success(`Selamat datang, ${firstName}.`)
+      navigate('/dashboard', { replace: true })
+    } catch (loginError) {
+      setError(loginError?.message || 'Login gagal. Silakan coba lagi.')
+    } finally {
+      setSubmitting(false)
     }
-    login(account)
-    data.logActivity(
-      'Login ke sistem',
-      'Autentikasi',
-      `${account.name} masuk sebagai ${getRoleLabel(account.role)}.`,
-      account,
-    )
-    toast.success(`Selamat datang, ${account.name.split(',')[0]}.`)
-    navigate('/dashboard', { replace: true })
   }
 
   return (
@@ -212,111 +190,76 @@ export default function LoginPage() {
                 Masuk ke Portal
               </h2>
               <p className="mt-1.5 text-sm leading-6 text-slate-500">
-                Sistem Informasi Administrasi UPT Puskesmas Dasuk. Pilih akun demo sesuai peran
-                untuk memulai demonstrasi.
+                Sistem Informasi Administrasi UPT Puskesmas Dasuk. Masuk menggunakan email dan
+                password akun yang terdaftar.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Akun Demo
+                Peran Pengguna
               </p>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
-                {DEMO_ROLES.map((demo) => {
-                  const Icon = ROLE_ICONS[demo.role]
-                  const active = activeRole === demo.role
+                {DEMO_ROLES.map((roleItem) => {
+                  const Icon = ROLE_ICONS[roleItem.role]
                   return (
-                    <button
-                      key={demo.role}
-                      type="button"
-                      onClick={() => pickDemo(demo.role)}
-                      className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition ${
-                        active
-                          ? 'border-brand-300 bg-brand-50/70 ring-2 ring-brand-500/10'
-                          : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
-                      } ${demo.role === 'kepala_puskesmas' ? 'col-span-2 sm:col-span-1' : ''}`}
+                    <div
+                      key={roleItem.role}
+                      className={`flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-2.5 text-left ${
+                        roleItem.role === 'kepala_puskesmas' ? 'col-span-2 sm:col-span-1' : ''
+                      }`}
                     >
                       <span
-                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${ROLE_ICON_STYLES[demo.role]}`}
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${ROLE_ICON_STYLES[roleItem.role]}`}
                       >
                         <Icon size={15} />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-[11px] font-bold text-slate-800">
-                          {demo.label}
+                          {roleItem.label}
                         </span>
                         <span className="mt-0.5 block truncate text-[9px] text-slate-400">
-                          {demo.role === 'kepala_klaster'
-                            ? `${selectedCluster} • ${selectedCluster === 'K1' ? 'Manajemen/TU' : 'Klaster'}`
-                            : demo.description}
+                          {roleItem.description}
                         </span>
                       </span>
-                    </button>
+                    </div>
                   )
                 })}
               </div>
 
-              {activeRole === 'kepala_klaster' ? (
-                <div className="mt-2.5 rounded-xl border border-blue-100 bg-blue-50/60 p-2.5">
-                  <p className="mb-2 text-[10px] font-semibold text-blue-800">
-                    Pilih klaster untuk akun Kepala Klaster:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {CLUSTERS.map((cluster) => (
-                      <button
-                        key={cluster.id}
-                        type="button"
-                        onClick={() => pickCluster(cluster.id)}
-                        className={`rounded-lg px-2.5 py-1.5 text-[10px] font-bold transition ${
-                          selectedCluster === cluster.id
-                            ? 'bg-brand-700 text-white shadow-sm'
-                            : 'border border-blue-200 bg-white text-blue-700 hover:bg-blue-100'
-                        }`}
-                        title={cluster.label}
-                      >
-                        {cluster.id}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-[9px] text-blue-700/60">
-                    {CLUSTERS.find((item) => item.id === selectedCluster)?.label}
-                  </p>
-                </div>
-              ) : null}
-
-              <div className="mt-3 flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
-                <span className="text-[10px] text-slate-400">Kredensial terisi otomatis</span>
-                <span className="font-mono text-[10px] font-semibold text-slate-600">
-                  {username} / {password}
-                </span>
-              </div>
+              <p className="mt-3 text-[10px] leading-5 text-slate-400">
+                Gunakan akun yang terdaftar di sistem. Hubungi Admin apabila belum memiliki akses.
+              </p>
             </div>
 
             <div className="my-5 flex items-center gap-3">
               <span className="h-px flex-1 bg-slate-200" />
               <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                atau masuk manual
+                masuk dengan akun terdaftar
               </span>
               <span className="h-px flex-1 bg-slate-200" />
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div>
-                <label htmlFor="login-username" className="label-base">
-                  Username
+                <label htmlFor="login-email" className="label-base">
+                  Email
                 </label>
                 <div className="relative">
-                  <UserRound
+                  <Mail
                     size={16}
                     className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
                   />
                   <input
-                    id="login-username"
-                    value={username}
-                    onChange={handleManualChange(setUsername)}
+                    id="login-email"
+                    type="email"
+                    value={email}
+                    onChange={handleManualChange(setEmail)}
                     className="input-base pl-10"
-                    placeholder="Masukkan username"
-                    autoComplete="username"
+                    placeholder="Masukkan email"
+                    autoComplete="email"
+                    disabled={submitting}
+                    required
                   />
                 </div>
               </div>
@@ -338,6 +281,7 @@ export default function LoginPage() {
                     className="input-base pl-10 pr-11"
                     placeholder="Masukkan password"
                     autoComplete="current-password"
+                    disabled={submitting}
                   />
                   <button
                     type="button"
@@ -356,7 +300,7 @@ export default function LoginPage() {
                 </div>
               ) : null}
 
-              <Button type="submit" size="lg" className="w-full">
+              <Button type="submit" size="lg" className="w-full" loading={submitting}>
                 Masuk ke Dashboard
                 <ArrowRight size={16} />
               </Button>
@@ -365,9 +309,9 @@ export default function LoginPage() {
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-3 text-[10px] leading-5 text-slate-500">
               <Database size={13} className="mt-0.5 shrink-0 text-slate-400" />
               <p>
-                Prototipe frontend tanpa backend. Akun demo dan seluruh data disimpan di
-                <span className="font-semibold text-slate-700"> localStorage browser</span>, bukan
-                pada database Puskesmas.
+                Autentikasi diproses melalui server Laravel. Token sesi disimpan di
+                <span className="font-semibold text-slate-700"> localStorage browser</span> dan
+                divalidasi ulang setiap halaman dibuka.
               </p>
             </div>
 
