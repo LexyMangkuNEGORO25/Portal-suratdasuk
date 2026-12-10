@@ -104,7 +104,7 @@ export default function PengajuanDetailModal({ open, item, onClose, onAction }) 
           <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-4">
             <p className="text-xs font-bold text-brand-900">Catatan Bendahara</p>
             <p className="mt-1 text-[11px] leading-5 text-brand-900/60">
-              Wajib diisi saat menolak pengajuan. Keputusan hanya tersimpan pada data demo.
+              Wajib diisi saat menolak pengajuan. Keputusan hanya tersimpan pada data lokal.
             </p>
             <textarea
               rows={3}

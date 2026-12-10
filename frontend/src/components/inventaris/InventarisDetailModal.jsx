@@ -59,7 +59,7 @@ export default function InventarisDetailModal({ open, item, onClose, onEdit, can
         </dl>
 
         <p className="rounded-xl bg-slate-50 px-4 py-3 text-[10px] leading-5 text-slate-400">
-          Data inventaris pada prototype ini hanya tersimpan di browser dan tidak mewakili catatan
+          Data inventaris pada aplikasi ini hanya tersimpan di browser dan tidak mewakili catatan
           aset resmi puskesmas.
         </p>
       </div>

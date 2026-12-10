@@ -150,7 +150,7 @@ export default function SuratDetailModal({ open, surat, onClose, onEdit, onActio
             `Klaster       : ${getClusterLabel(surat.clusterId)}`,
             `Nama File     : ${surat.attachment?.fileName || surat.lampiran}`,
             '',
-            'File asli tidak tersedia pada data demo ini.',
+            'File asli tidak tersedia pada data ini.',
             'Tidak ada file yang diambil dari server atau database.',
           ]}
         />
@@ -194,7 +194,7 @@ export default function SuratDetailModal({ open, surat, onClose, onEdit, onActio
             </p>
             <p className="mt-1 text-[11px] leading-5 text-brand-900/60">
               Catatan wajib diisi apabila surat dikembalikan untuk revisi. Perubahan status hanya
-              tersimpan pada data demo di browser.
+              tersimpan pada data lokal di browser.
             </p>
             <textarea
               value={note}

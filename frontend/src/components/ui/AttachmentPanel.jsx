@@ -214,7 +214,7 @@ export default function AttachmentPanel({
   async function handleView() {
     if (!fileName) return
     if (!stored) {
-      toast.info('File ini hanya memiliki metadata demo. Silakan unduh berkas simulasi.')
+      toast.info('File ini hanya memiliki metadata lokal. Silakan unduh berkas simulasi.')
       return
     }
     if (!isPreviewableFormat(format)) {
@@ -267,8 +267,8 @@ export default function AttachmentPanel({
               `Format       : ${format || '-'}`,
               `Ukuran       : ${size || 'Tidak tercatat'}`,
               '',
-              'File asli tidak tersedia pada data demo ini.',
-              'Berkas teks ini dibuat otomatis oleh prototipe frontend.',
+              'File asli tidak tersedia pada data ini.',
+              'Berkas teks ini dibuat otomatis oleh aplikasi frontend.',
               'Tidak ada file yang diambil dari server atau database.',
             ]
 
@@ -318,7 +318,7 @@ export default function AttachmentPanel({
                   <dt className="font-semibold uppercase tracking-wide text-slate-400">Penyimpanan</dt>
                   <dd className="mt-0.5 flex items-center gap-1 font-bold text-slate-600">
                     <HardDrive size={11} />
-                    {stored ? 'IndexedDB lokal' : 'Metadata demo'}
+                    {stored ? 'IndexedDB lokal' : 'Metadata lokal'}
                   </dd>
                 </div>
               </dl>

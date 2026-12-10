@@ -91,12 +91,12 @@ export default function RiwayatAktivitasPage() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'riwayat-aktivitas-demo.csv'
+    link.download = 'riwayat-aktivitas.csv'
     document.body.appendChild(link)
     link.click()
     link.remove()
     URL.revokeObjectURL(url)
-    toast.success('Riwayat aktivitas diekspor sebagai CSV simulasi.')
+    toast.success('Riwayat aktivitas diekspor sebagai CSV.')
   }
 
   return (
@@ -104,7 +104,7 @@ export default function RiwayatAktivitasPage() {
       <PageHeader
         eyebrow="Administrasi Sistem"
         title="Riwayat Aktivitas"
-        description="Telusuri jejak aktivitas pengguna pada seluruh modul. Catatan ini dihasilkan dari data demo dan aktivitas yang Anda lakukan di browser."
+        description="Telusuri jejak aktivitas pengguna pada seluruh modul. Catatan ini dihasilkan dari aktivitas yang Anda lakukan di browser."
         badge={<Badge tone="slate">Jejak Audit</Badge>}
         actions={
           <Button variant="secondary" onClick={exportCsv} disabled={rows.length === 0}>
@@ -124,7 +124,7 @@ export default function RiwayatAktivitasPage() {
       <div className="flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-[11px] leading-5 text-blue-800">
         <ShieldCheck size={16} className="mt-0.5 shrink-0" />
         <p>
-          Riwayat ini merupakan simulasi audit trail frontend. Tidak ada pengiriman data ke server
+          Riwayat ini merupakan audit trail lokal. Tidak ada pengiriman data ke server
           dan tidak ada integrasi dengan log backend Laravel.
         </p>
       </div>

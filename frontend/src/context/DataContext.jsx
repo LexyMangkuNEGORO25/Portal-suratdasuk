@@ -7,11 +7,24 @@ import useAuth from '../hooks/useAuth'
 export const DataContext = createContext(null)
 
 const DATA_KEY = 'psp_portal_data_v1'
+const DATA_VERSION_KEY = 'psp_portal_data_version'
+const DATA_VERSION = '2'
 
 function readData() {
   const seed = createSeedData()
   try {
-    const raw = window.localStorage.getItem(DATA_KEY)
+    const storage = window.localStorage
+
+    // Versi 2 adalah kondisi awal tanpa data bawaan. Data lama dibersihkan satu kali
+    // agar data operasional yang dibuat setelahnya tidak ikut terhapus.
+    if (storage.getItem(DATA_VERSION_KEY) !== DATA_VERSION) {
+      storage.removeItem(DATA_KEY)
+      storage.setItem(DATA_VERSION_KEY, DATA_VERSION)
+      clearAllFiles().catch(() => {})
+      return seed
+    }
+
+    const raw = storage.getItem(DATA_KEY)
     if (!raw) return seed
     const parsed = JSON.parse(raw)
     return { ...seed, ...parsed }
@@ -197,7 +210,7 @@ export function DataProvider({ children }) {
       logActivity(
         'Menambahkan pengguna',
         'Manajemen Pengguna',
-        `Akun ${item.name} (${item.username}) ditambahkan.`,
+        `Akun ${item.name} (${item.email}) ditambahkan.`,
       )
       return item
     },
@@ -295,6 +308,7 @@ export function DataProvider({ children }) {
     setData(fresh)
     try {
       window.localStorage.setItem(DATA_KEY, JSON.stringify(fresh))
+      window.localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION)
     } catch {
       // Abaikan kegagalan penyimpanan lokal.
     }

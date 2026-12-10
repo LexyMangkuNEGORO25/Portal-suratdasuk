@@ -116,7 +116,7 @@ export default function InventarisPage() {
       <PageHeader
         eyebrow="Operasional"
         title="Inventaris"
-        description="Kelola daftar barang, kondisi, jumlah, dan lokasi penyimpanan aset puskesmas. Data pada prototype merupakan simulasi."
+        description="Kelola daftar barang, kondisi, jumlah, dan lokasi penyimpanan aset puskesmas. Data tersimpan pada penyimpanan lokal browser."
         badge={
           canManage ? (
             <Badge tone="green" dot>Dapat mengelola</Badge>

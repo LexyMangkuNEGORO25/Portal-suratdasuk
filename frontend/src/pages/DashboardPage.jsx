@@ -24,6 +24,7 @@ import StatCard from '../components/ui/StatCard'
 import SectionCard from '../components/ui/SectionCard'
 import ProgressBar from '../components/ui/ProgressBar'
 import Avatar from '../components/ui/Avatar'
+import EmptyState from '../components/ui/EmptyState'
 import { Badge } from '../components/ui/Badge'
 import Button from '../components/ui/Button'
 import DashboardActivityChart from '../components/charts/DashboardActivityChart'
@@ -137,8 +138,8 @@ export default function DashboardPage() {
       <PageHeader
         eyebrow="Ringkasan Operasional"
         title="Dashboard"
-        description={`${formatLongDate(new Date())} • Data demonstrasi Portal Satu Pintu UPT Puskesmas Dasuk.`}
-        badge={<Badge tone="green" dot>Data Demo</Badge>}
+        description={`${formatLongDate(new Date())} • Ringkasan operasional Portal Satu Pintu UPT Puskesmas Dasuk.`}
+        badge={<Badge tone="green" dot>Sistem Aktif</Badge>}
       />
 
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 via-brand-900 to-navy-950 p-5 text-white shadow-float sm:p-7">
@@ -317,25 +318,34 @@ export default function DashboardPage() {
           noPadding
         >
           <div className="divide-y divide-slate-100">
-            {recentActivities.map((activity) => (
-              <div key={activity.id} className="flex items-start gap-3 px-5 py-3.5">
-                <Avatar name={activity.userName} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <p className="text-xs font-semibold text-slate-800">{activity.userName}</p>
-                    <span className="text-[10px] text-slate-300">•</span>
-                    <p className="text-[11px] text-slate-500">{activity.activity}</p>
+            {recentActivities.length === 0 ? (
+              <EmptyState
+                icon={Clock3}
+                title="Belum ada aktivitas"
+                description="Aktivitas pengguna akan tercatat di sini setelah ada tindakan pada modul."
+                className="py-10"
+              />
+            ) : (
+              recentActivities.map((activity) => (
+                <div key={activity.id} className="flex items-start gap-3 px-5 py-3.5">
+                  <Avatar name={activity.userName} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <p className="text-xs font-semibold text-slate-800">{activity.userName}</p>
+                      <span className="text-[10px] text-slate-300">•</span>
+                      <p className="text-[11px] text-slate-500">{activity.activity}</p>
+                    </div>
+                    <p className="mt-0.5 truncate text-[11px] text-slate-400">{activity.description}</p>
                   </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-400">{activity.description}</p>
+                  <div className="shrink-0 text-right">
+                    <Badge tone={MODULE_TONES[activity.module] || 'slate'} className="!text-[9px]">
+                      {activity.module}
+                    </Badge>
+                    <p className="mt-1 text-[9px] text-slate-400">{timeLabel(activity.time)}</p>
+                  </div>
                 </div>
-                <div className="shrink-0 text-right">
-                  <Badge tone={MODULE_TONES[activity.module] || 'slate'} className="!text-[9px]">
-                    {activity.module}
-                  </Badge>
-                  <p className="mt-1 text-[9px] text-slate-400">{timeLabel(activity.time)}</p>
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </SectionCard>
 
@@ -404,7 +414,7 @@ export default function DashboardPage() {
         ) : user.role === 'admin' ? (
           <SectionCard
             title="Ringkasan Sistem"
-            description="Kondisi akun dan penyimpanan prototype."
+            description="Kondisi akun dan penyimpanan aplikasi."
             icon={Database}
             action={
               <Button variant="ghost" size="sm" onClick={() => navigate('/manajemen-pengguna')}>
@@ -449,26 +459,35 @@ export default function DashboardPage() {
             noPadding
           >
             <div className="divide-y divide-slate-100">
-              {latestDocuments.map((document) => (
-                <button
-                  key={document.id}
-                  type="button"
-                  onClick={() => navigate('/arsip-dokumen')}
-                  className="flex w-full items-start gap-3 px-5 py-3.5 text-left transition hover:bg-slate-50"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-600">
-                    <FileText size={16} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-semibold text-slate-800">
-                      {document.nama}
+              {latestDocuments.length === 0 ? (
+                <EmptyState
+                  icon={FolderOpen}
+                  title="Belum ada dokumen"
+                  description="Dokumen umum yang diunggah akan tampil di sini."
+                  className="py-10"
+                />
+              ) : (
+                latestDocuments.map((document) => (
+                  <button
+                    key={document.id}
+                    type="button"
+                    onClick={() => navigate('/arsip-dokumen')}
+                    className="flex w-full items-start gap-3 px-5 py-3.5 text-left transition hover:bg-slate-50"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-600">
+                      <FileText size={16} />
                     </span>
-                    <span className="mt-0.5 block text-[10px] text-slate-400">
-                      {document.kategori} • {formatDate(document.tanggalUnggah)}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-xs font-semibold text-slate-800">
+                        {document.nama}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] text-slate-400">
+                        {document.kategori} • {formatDate(document.tanggalUnggah)}
+                      </span>
                     </span>
-                  </span>
-                </button>
-              ))}
+                  </button>
+                ))
+              )}
             </div>
           </SectionCard>
         )}

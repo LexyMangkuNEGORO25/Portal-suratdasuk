@@ -129,7 +129,7 @@ export default function ArsipSuratPage() {
         activity: 'Memperbarui surat',
         description: `${changes.judul} (${changes.nomor}) diperbarui.`,
       })
-      toast.success('Perubahan surat disimpan pada data demo.')
+      toast.success('Perubahan surat disimpan pada penyimpanan lokal.')
     } else {
       data.addSurat({
         ...changes,
@@ -226,7 +226,7 @@ export default function ArsipSuratPage() {
       <PageHeader
         eyebrow="Administrasi"
         title="Arsip Surat Penting"
-        description="Kelola surat dinas, pantau posisi persetujuan, dan lengkapi dokumen administrasi. Seluruh perubahan tersimpan pada data demo browser."
+        description="Kelola surat dinas, pantau posisi persetujuan, dan lengkapi dokumen administrasi. Seluruh perubahan tersimpan pada penyimpanan lokal browser."
         badge={
           user.role === 'pegawai' ? (
             <Badge tone="sky">Akses baca</Badge>

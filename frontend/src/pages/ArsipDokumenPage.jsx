@@ -148,7 +148,7 @@ export default function ArsipDokumenPage() {
       <PageHeader
         eyebrow="Administrasi"
         title="Arsip Dokumen Umum"
-        description="Telusuri SOP, panduan, surat keputusan, formulir, dan dokumen pendukung lainnya. Semua file pada demo ini bersifat simulasi."
+        description="Telusuri SOP, panduan, surat keputusan, formulir, dan dokumen pendukung lainnya. Semua file pada aplikasi ini bersifat simulasi."
         badge={
           canUpload ? (
             <Badge tone="green" dot>Dapat mengunggah</Badge>
@@ -367,7 +367,7 @@ export default function ArsipDokumenPage() {
               ukuran: attachment?.fileSizeLabel || fields.ukuran,
             })
             setFormOpen(false)
-            toast.success('Dokumen dan lampiran ditambahkan ke arsip demo.')
+            toast.success('Dokumen dan lampiran ditambahkan ke arsip.')
           } catch {
             toast.error('File dokumen gagal disimpan di penyimpanan lokal. Silakan coba lagi.')
           }

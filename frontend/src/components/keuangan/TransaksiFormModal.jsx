@@ -72,7 +72,7 @@ export default function TransaksiFormModal({ open, onClose, onSave, initial }) {
       open={open}
       onClose={onClose}
       title={initial ? 'Edit Transaksi' : 'Catat Transaksi'}
-      description="Transaksi hanya tersimpan pada data demo browser."
+      description="Transaksi hanya tersimpan pada data lokal browser."
       icon={ReceiptText}
       size="md"
       footer={

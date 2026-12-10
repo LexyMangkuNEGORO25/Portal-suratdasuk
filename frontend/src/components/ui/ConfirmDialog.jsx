@@ -7,7 +7,7 @@ export default function ConfirmDialog({
   onClose,
   onConfirm,
   title = 'Konfirmasi tindakan',
-  description = 'Tindakan ini akan diterapkan pada data demo di browser Anda.',
+  description = 'Tindakan ini akan diterapkan pada data lokal di browser Anda.',
   confirmLabel = 'Ya, lanjutkan',
   cancelLabel = 'Batal',
   tone = 'danger',

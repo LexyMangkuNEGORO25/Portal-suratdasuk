@@ -72,7 +72,7 @@ export default function Topbar({ onOpenMenu }) {
     data.resetData()
     setConfirmReset(false)
     setOpenPanel(null)
-    toast.success('Data demo berhasil dipulihkan ke kondisi awal.')
+    toast.success('Data berhasil dikosongkan ke kondisi awal.')
   }
 
   async function handleLogout() {
@@ -176,7 +176,7 @@ export default function Topbar({ onOpenMenu }) {
                 )}
               </div>
               <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-2.5 text-center text-[10px] text-slate-400">
-                Notifikasi bersifat simulasi berdasarkan data demo.
+                Notifikasi bersifat simulasi berdasarkan data operasional.
               </div>
             </div>
           ) : null}
@@ -233,7 +233,7 @@ export default function Topbar({ onOpenMenu }) {
                   className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-600 transition hover:bg-amber-50 hover:text-amber-700"
                 >
                   <RefreshCcw size={15} />
-                  Reset Data Demo
+                  Reset Data
                 </button>
                 <button
                   type="button"
@@ -245,7 +245,7 @@ export default function Topbar({ onOpenMenu }) {
                 </button>
               </div>
               <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-2 text-center text-[10px] text-slate-400">
-                Frontend Prototype • Data lokal
+                Portal Satu Pintu • Data lokal
               </div>
             </div>
           ) : null}
@@ -256,8 +256,8 @@ export default function Topbar({ onOpenMenu }) {
         open={confirmReset}
         onClose={() => setConfirmReset(false)}
         onConfirm={handleReset}
-        title="Reset data demo?"
-        description="Seluruh perubahan yang Anda buat pada prototype akan dihapus dan data contoh akan dimuat ulang. Tindakan ini hanya memengaruhi penyimpanan lokal browser."
+        title="Reset data?"
+        description="Seluruh perubahan yang Anda buat pada aplikasi akan dihapus dan data dikembalikan ke kondisi kosong. Tindakan ini hanya memengaruhi penyimpanan lokal browser."
         confirmLabel="Ya, reset data"
         tone="warning"
       />

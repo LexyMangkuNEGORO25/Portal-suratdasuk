@@ -7,6 +7,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { BarChart3 } from 'lucide-react'
+import EmptyState from '../ui/EmptyState'
 import { ACTIVITY_TREND } from '../../data/chartData'
 
 function ChartTooltip({ active, payload, label }) {
@@ -32,6 +34,17 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 export default function DashboardActivityChart() {
+  if (!ACTIVITY_TREND.length) {
+    return (
+      <EmptyState
+        icon={BarChart3}
+        title="Belum ada data aktivitas"
+        description="Grafik akan tampil setelah surat, laporan kegiatan, atau pengadaan mulai dicatat."
+        className="h-[270px] py-0"
+      />
+    )
+  }
+
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-4 text-[11px] font-medium text-slate-500">

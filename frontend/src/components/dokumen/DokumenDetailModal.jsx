@@ -87,7 +87,7 @@ export default function DokumenDetailModal({ open, item, onClose }) {
             'Deskripsi:',
             item.deskripsi || '-',
             '',
-            'File asli tidak tersedia pada data demo ini.',
+            'File asli tidak tersedia pada data ini.',
             'Tidak ada file yang diambil dari server atau database.',
           ]}
           onDownloaded={() =>

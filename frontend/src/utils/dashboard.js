@@ -270,32 +270,38 @@ export function getDashboardTasks(user, data) {
         path: '/manajemen-pengguna',
       })
     }
-    tasks.push({
-      id: 'task-admin-aktivitas',
-      kind: 'aktivitas',
-      title: 'Jejak aktivitas sistem tersedia',
-      meta: 'Audit aktivitas terbaru seluruh pengguna.',
-      path: '/riwayat-aktivitas',
-    })
+    if (data.aktivitas.length) {
+      tasks.push({
+        id: 'task-admin-aktivitas',
+        kind: 'aktivitas',
+        title: 'Jejak aktivitas sistem tersedia',
+        meta: 'Audit aktivitas terbaru seluruh pengguna.',
+        path: '/riwayat-aktivitas',
+      })
+    }
     return tasks
   }
 
   if (role === 'pegawai') {
     const suratBaru = data.surat.filter((item) => item.status === 'disetujui')
-    tasks.push({
-      id: 'task-pegawai-surat',
-      kind: 'surat',
-      title: `${suratBaru.length} surat telah disetujui`,
-      meta: 'Surat tersedia untuk dibaca dan diunduh.',
-      path: '/arsip-surat',
-    })
-    tasks.push({
-      id: 'task-pegawai-dokumen',
-      kind: 'dokumen',
-      title: `${data.dokumen.length} dokumen umum tersedia`,
-      meta: 'Telusuri SOP, panduan, dan dokumen pendukung lainnya.',
-      path: '/arsip-dokumen',
-    })
+    if (suratBaru.length) {
+      tasks.push({
+        id: 'task-pegawai-surat',
+        kind: 'surat',
+        title: `${suratBaru.length} surat telah disetujui`,
+        meta: 'Surat tersedia untuk dibaca dan diunduh.',
+        path: '/arsip-surat',
+      })
+    }
+    if (data.dokumen.length) {
+      tasks.push({
+        id: 'task-pegawai-dokumen',
+        kind: 'dokumen',
+        title: `${data.dokumen.length} dokumen umum tersedia`,
+        meta: 'Telusuri SOP, panduan, dan dokumen pendukung lainnya.',
+        path: '/arsip-dokumen',
+      })
+    }
     return tasks
   }
 

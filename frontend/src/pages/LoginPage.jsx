@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
-  Building2,
   CheckCircle2,
-  ClipboardCheck,
   Database,
   Eye,
   EyeOff,
@@ -14,31 +12,12 @@ import {
   Mail,
   ShieldCheck,
   Sparkles,
-  Users,
-  Wallet,
 } from 'lucide-react'
 import BrandLogo from '../components/ui/BrandLogo'
 import Button from '../components/ui/Button'
-import { DEMO_ROLES } from '../data/demoAccounts'
 import useAuth from '../hooks/useAuth'
 import useToast from '../hooks/useToast'
 import { formatLongDate } from '../utils/format'
-
-const ROLE_ICONS = {
-  admin: ShieldCheck,
-  pegawai: Users,
-  kepala_klaster: Building2,
-  bendahara: Wallet,
-  kepala_puskesmas: ClipboardCheck,
-}
-
-const ROLE_ICON_STYLES = {
-  admin: 'bg-slate-100 text-slate-600',
-  pegawai: 'bg-sky-50 text-sky-600',
-  kepala_klaster: 'bg-blue-50 text-blue-600',
-  bendahara: 'bg-emerald-50 text-emerald-600',
-  kepala_puskesmas: 'bg-indigo-50 text-indigo-600',
-}
 
 export default function LoginPage() {
   const { user, login, isLoading } = useAuth()
@@ -95,8 +74,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:grid lg:grid-cols-[1.08fr_0.92fr]">
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-navy-950 via-[#09345a] to-[#0b4f8a] p-10 text-white lg:flex lg:flex-col xl:p-14">
+    <div className="min-h-screen min-h-[100dvh] overflow-x-hidden bg-slate-50 lg:grid lg:grid-cols-[1.08fr_0.92fr]">
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-navy-950 via-[#09345a] to-[#0b4f8a] p-8 text-white lg:flex lg:flex-col lg:p-10 xl:p-14">
         <div className="absolute inset-0 bg-grid-pattern opacity-80" />
         <div className="absolute -right-24 top-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-brand-400/10 blur-3xl" />
@@ -105,15 +84,15 @@ export default function LoginPage() {
           <BrandLogo light />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-200">
             <Sparkles size={12} />
-            Prototipe Frontend
+            Sistem Terintegrasi
           </span>
         </div>
 
-        <div className="relative my-auto max-w-xl py-12">
+        <div className="relative my-auto max-w-xl py-8 xl:py-12">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-300/90">
             Sistem Informasi Administrasi
           </p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-[1.16] tracking-tight xl:text-[44px]">
+          <h1 className="mt-4 text-3xl font-extrabold leading-[1.16] tracking-tight lg:text-4xl xl:text-[44px]">
             Satu pintu untuk administrasi{' '}
             <span className="text-emerald-300">Puskesmas Dasuk.</span>
           </h1>
@@ -173,16 +152,29 @@ export default function LoginPage() {
         </div>
       </aside>
 
-      <main className="relative flex min-h-screen flex-col bg-slate-50">
+      <main className="relative flex min-h-screen min-h-[100dvh] flex-col bg-slate-50">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#dbeafe_1px,transparent_1px)] [background-size:26px_26px] opacity-50" />
-        <div className="relative flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:px-10">
-          <div className="w-full max-w-[480px]">
-            <div className="mb-7 flex lg:hidden">
-              <BrandLogo />
-            </div>
 
-            <div className="mb-6">
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-700">
+        {/* Compact Identity Header for Mobile & Tablet */}
+        <header className="relative overflow-hidden bg-gradient-to-br from-navy-950 via-[#09345a] to-[#0b4f8a] px-4 py-4 text-white sm:px-6 sm:py-5 lg:hidden">
+          <div className="absolute inset-0 bg-grid-pattern opacity-60" />
+          <div className="relative mx-auto flex max-w-[480px] items-center justify-between gap-3">
+            <BrandLogo light compact />
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-emerald-200">
+              <Sparkles size={11} />
+              Terintegrasi
+            </span>
+          </div>
+          <p className="relative mx-auto mt-2.5 max-w-[480px] text-xs leading-relaxed text-blue-100/80">
+            Satu pintu untuk arsip surat, keuangan, inventaris, pengadaan, dan dokumen umum UPT
+            Puskesmas Dasuk.
+          </p>
+        </header>
+
+        <div className="relative flex flex-1 items-center justify-center px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+          <div className="w-full min-w-0 max-w-[480px]">
+            <div className="mb-6 sm:mb-7">
+              <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
                 <HeartPulse size={12} />
                 Portal Satu Pintu
               </div>
@@ -195,52 +187,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Peran Pengguna
-              </p>
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
-                {DEMO_ROLES.map((roleItem) => {
-                  const Icon = ROLE_ICONS[roleItem.role]
-                  return (
-                    <div
-                      key={roleItem.role}
-                      className={`flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-2.5 text-left ${
-                        roleItem.role === 'kepala_puskesmas' ? 'col-span-2 sm:col-span-1' : ''
-                      }`}
-                    >
-                      <span
-                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${ROLE_ICON_STYLES[roleItem.role]}`}
-                      >
-                        <Icon size={15} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[11px] font-bold text-slate-800">
-                          {roleItem.label}
-                        </span>
-                        <span className="mt-0.5 block truncate text-[9px] text-slate-400">
-                          {roleItem.description}
-                        </span>
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-
-              <p className="mt-3 text-[10px] leading-5 text-slate-400">
-                Gunakan akun yang terdaftar di sistem. Hubungi Admin apabila belum memiliki akses.
-              </p>
-            </div>
-
-            <div className="my-5 flex items-center gap-3">
-              <span className="h-px flex-1 bg-slate-200" />
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                masuk dengan akun terdaftar
-              </span>
-              <span className="h-px flex-1 bg-slate-200" />
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-3.5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="login-email" className="label-base">
                   Email
@@ -255,7 +202,7 @@ export default function LoginPage() {
                     type="email"
                     value={email}
                     onChange={handleManualChange(setEmail)}
-                    className="input-base pl-10"
+                    className="input-base min-h-[44px] pl-10"
                     placeholder="Masukkan email"
                     autoComplete="email"
                     disabled={submitting}
@@ -278,7 +225,7 @@ export default function LoginPage() {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={handleManualChange(setPassword)}
-                    className="input-base pl-10 pr-11"
+                    className="input-base min-h-[44px] pl-10 pr-11"
                     placeholder="Masukkan password"
                     autoComplete="current-password"
                     disabled={submitting}
@@ -300,14 +247,14 @@ export default function LoginPage() {
                 </div>
               ) : null}
 
-              <Button type="submit" size="lg" className="w-full" loading={submitting}>
+              <Button type="submit" size="lg" className="min-h-[46px] w-full" loading={submitting}>
                 Masuk ke Dashboard
                 <ArrowRight size={16} />
               </Button>
             </form>
 
-            <div className="mt-5 flex items-start gap-2 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-3 text-[10px] leading-5 text-slate-500">
-              <Database size={13} className="mt-0.5 shrink-0 text-slate-400" />
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-3 text-xs leading-5 text-slate-500">
+              <Database size={14} className="mt-0.5 shrink-0 text-slate-400" />
               <p>
                 Autentikasi diproses melalui server Laravel. Token sesi disimpan di
                 <span className="font-semibold text-slate-700"> localStorage browser</span> dan
@@ -315,7 +262,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <p className="mt-5 text-center text-[10px] text-slate-400">
+            <p className="mt-5 text-center text-xs text-slate-400">
               © 2026 UPT Puskesmas Dasuk • Portal Satu Pintu
             </p>
           </div>

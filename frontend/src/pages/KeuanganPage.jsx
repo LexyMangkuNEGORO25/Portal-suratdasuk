@@ -151,10 +151,10 @@ export default function KeuanganPage() {
           description: `${payload.uraian} diperbarui.`,
         },
       )
-      toast.success('Transaksi diperbarui pada data demo.')
+      toast.success('Transaksi diperbarui pada data lokal.')
     } else {
       data.addTransaksi(payload)
-      toast.success('Transaksi baru dicatat pada data demo.')
+      toast.success('Transaksi baru dicatat pada data lokal.')
     }
     setTransOpen(false)
     setEditingTrx(null)
@@ -201,7 +201,7 @@ export default function KeuanganPage() {
       <PageHeader
         eyebrow="Operasional"
         title="Keuangan"
-        description="Pantau pagu, realisasi, transaksi, dan permintaan anggaran. Data bersifat simulasi dan belum terhubung ke sistem keuangan resmi."
+        description="Pantau pagu, realisasi, transaksi, dan permintaan anggaran. Data tersimpan secara lokal dan belum terhubung ke sistem keuangan resmi."
         badge={
           canManage ? (
             <Badge tone="green" dot>Pengelola Anggaran</Badge>
@@ -624,7 +624,7 @@ export default function KeuanganPage() {
       ) : null}
 
       <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-[10px] text-slate-400">
-        Seluruh angka dan transaksi merupakan data simulasi. Prototipe ini tidak terhubung ke
+        Seluruh angka dan transaksi merupakan data lokal. Aplikasi ini tidak terhubung ke
         database keuangan maupun API backend.
       </p>
 

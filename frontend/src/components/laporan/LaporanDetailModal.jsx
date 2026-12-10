@@ -169,7 +169,7 @@ export default function LaporanDetailModal({ open, item, onClose, onEdit, onActi
             `Penanggung Jawab : ${item.penanggungJawab}`,
             `Nama File     : ${item.attachment?.fileName || '-'}`,
             '',
-            'File asli tidak tersedia pada data demo ini.',
+            'File asli tidak tersedia pada data ini.',
             'Tidak ada file yang diambil dari server atau database.',
           ]}
           onDownloaded={() =>
@@ -218,7 +218,7 @@ export default function LaporanDetailModal({ open, item, onClose, onEdit, onActi
           <div className="rounded-xl border border-brand-200 bg-brand-50/60 p-4">
             <p className="text-xs font-bold text-brand-900">Catatan Tindakan</p>
             <p className="mt-1 text-[11px] leading-5 text-brand-900/60">
-              Wajib diisi saat meminta revisi. Data hanya tersimpan pada prototype.
+              Wajib diisi saat meminta revisi. Data hanya tersimpan pada aplikasi.
             </p>
             <textarea
               rows={3}

@@ -18,7 +18,7 @@ export default function NotFoundPage() {
           Halaman tidak ditemukan
         </h1>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
-          Halaman yang Anda tuju tidak tersedia pada prototype Portal Satu Pintu atau tidak dapat
+          Halaman yang Anda tuju tidak tersedia pada Portal Satu Pintu atau tidak dapat
           diakses oleh role Anda.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">

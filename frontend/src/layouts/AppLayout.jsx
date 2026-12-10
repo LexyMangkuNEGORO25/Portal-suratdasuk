@@ -22,7 +22,7 @@ export default function AppLayout() {
         </main>
         <footer className="mx-auto flex w-full max-w-[1560px] flex-col gap-1 border-t border-slate-200/70 px-4 py-5 text-[10px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 UPT Puskesmas Dasuk • Portal Satu Pintu</p>
-          <p>Prototipe frontend • Seluruh data merupakan simulasi</p>
+          <p>Portal Satu Pintu • UPT Puskesmas Dasuk</p>
         </footer>
       </div>
     </div>

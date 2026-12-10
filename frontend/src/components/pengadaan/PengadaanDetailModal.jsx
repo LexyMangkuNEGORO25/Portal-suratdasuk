@@ -167,7 +167,7 @@ export default function PengadaanDetailModal({ open, item, onClose, onAction }) 
               {canVerify ? 'Catatan Verifikasi Bendahara' : 'Catatan Keputusan Kepala Puskesmas'}
             </p>
             <p className="mt-1 text-[11px] leading-5 text-brand-900/60">
-              Wajib diisi saat menolak pengajuan. Keputusan hanya tersimpan pada data demo.
+              Wajib diisi saat menolak pengajuan. Keputusan hanya tersimpan pada data lokal.
             </p>
             <textarea
               rows={3}
@@ -180,7 +180,7 @@ export default function PengadaanDetailModal({ open, item, onClose, onAction }) 
         ) : null}
 
         <p className="text-center text-[10px] text-slate-400">
-          Status pengajuan pada prototype tidak menggantikan proses pengadaan resmi.
+          Status pengajuan pada aplikasi tidak menggantikan proses pengadaan resmi.
         </p>
       </div>
     </Modal>

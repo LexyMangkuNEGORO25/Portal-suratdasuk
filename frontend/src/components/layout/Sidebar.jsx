@@ -158,10 +158,10 @@ export default function Sidebar({ mobileOpen, onClose }) {
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-3">
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300/90">
               <Sparkles size={13} />
-              Mode Demonstrasi
+              Mode Data Lokal
             </div>
             <p className="mt-1.5 text-[11px] leading-5 text-blue-100/55">
-              Seluruh data merupakan simulasi dan tersimpan di penyimpanan lokal browser.
+              Data modul tersimpan di penyimpanan lokal browser.
             </p>
           </div>
 
@@ -184,7 +184,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
           <div className="mt-2 flex items-center justify-center gap-1.5 text-[9px] text-blue-200/30">
             <Database size={10} />
-            localStorage • Frontend Prototype v1.0
+            localStorage • Portal Satu Pintu v1.0
           </div>
         </div>
       </aside>
