@@ -44,6 +44,14 @@ export const NAV_SECTIONS = [
         roles: ['pegawai', 'kepala_klaster', 'bendahara', 'kepala_puskesmas'],
         description: 'SOP, panduan, dan dokumen pendukung.',
       },
+      {
+        id: 'shared_dokumen',
+        label: 'Arsip Dokumen Bersama',
+        path: '/arsip-dokumen-bersama',
+        icon: FolderOpen,
+        roles: ['admin', 'kepala_klaster'],
+        description: 'Arsip dokumen bersama antar-klaster.',
+      },
     ],
   },
   {

@@ -52,8 +52,13 @@ return new class extends Migration
                 $table->text('description')->nullable();
                 $table->string('subject_type', 100)->nullable();
                 $table->unsignedBigInteger('subject_id')->nullable();
-                $table->longText('old_values')->nullable()->collation('utf8mb4_bin');
-                $table->longText('new_values')->nullable()->collation('utf8mb4_bin');
+                $oldValuesColumn = $table->longText('old_values')->nullable();
+                $newValuesColumn = $table->longText('new_values')->nullable();
+
+                if (in_array(Schema::getConnection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+                    $oldValuesColumn->collation('utf8mb4_bin');
+                    $newValuesColumn->collation('utf8mb4_bin');
+                }
                 $table->string('ip_address', 45)->nullable();
                 $table->timestamp('created_at')->nullable()->useCurrent();
 

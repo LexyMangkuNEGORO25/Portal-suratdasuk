@@ -40,7 +40,7 @@ return new class extends Migration
                 $table->timestamp('created_at')->nullable()->useCurrent();
                 $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
 
-                $table->unique('name', 'name');
+                $table->unique('name', 'roles_name_unique');
 
                 $table->engine = 'InnoDB';
                 $table->charset = 'utf8mb4';
@@ -57,7 +57,7 @@ return new class extends Migration
                 $table->timestamp('created_at')->nullable()->useCurrent();
                 $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
 
-                $table->unique('name', 'name');
+                $table->unique('name', 'permissions_name_unique');
 
                 $table->engine = 'InnoDB';
                 $table->charset = 'utf8mb4';

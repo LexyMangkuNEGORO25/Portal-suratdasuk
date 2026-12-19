@@ -11,6 +11,7 @@ import InventarisPage from '../pages/InventarisPage'
 import PengadaanPage from '../pages/PengadaanPage'
 import LaporanKegiatanPage from '../pages/LaporanKegiatanPage'
 import ArsipDokumenPage from '../pages/ArsipDokumenPage'
+import SharedDocumentsPage from '../pages/SharedDocumentsPage'
 import ManajemenPenggunaPage from '../pages/ManajemenPenggunaPage'
 import RiwayatAktivitasPage from '../pages/RiwayatAktivitasPage'
 import NotFoundPage from '../pages/NotFoundPage'
@@ -73,6 +74,14 @@ export default function AppRoutes() {
             element={
               <RoleRoute roles={rolesFor('/arsip-dokumen')}>
                 <ArsipDokumenPage />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="arsip-dokumen-bersama"
+            element={
+              <RoleRoute roles={rolesFor('/arsip-dokumen-bersama')}>
+                <SharedDocumentsPage />
               </RoleRoute>
             }
           />

@@ -22,4 +22,9 @@ class Cluster extends Model
     {
         return $this->hasMany(User::class, 'cluster_id');
     }
+
+    public function sharedDocuments(): HasMany
+    {
+        return $this->hasMany(SharedDocument::class, 'cluster_id');
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -45,6 +46,21 @@ class User extends Authenticatable
     public function cluster(): BelongsTo
     {
         return $this->belongsTo(Cluster::class, 'cluster_id');
+    }
+
+    public function createdDocumentFolders(): HasMany
+    {
+        return $this->hasMany(DocumentFolder::class, 'created_by');
+    }
+
+    public function uploadedSharedDocuments(): HasMany
+    {
+        return $this->hasMany(SharedDocument::class, 'uploaded_by');
+    }
+
+    public function updatedSharedDocuments(): HasMany
+    {
+        return $this->hasMany(SharedDocument::class, 'updated_by');
     }
 
     public function hasPermission(string $permission): bool

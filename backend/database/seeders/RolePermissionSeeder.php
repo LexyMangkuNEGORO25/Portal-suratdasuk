@@ -18,6 +18,12 @@ class RolePermissionSeeder extends Seeder
                 'users.update',
                 'users.delete',
                 'audit_log.view',
+                'document_folder.view',
+                'document_folder.create',
+                'document_folder.update',
+                'document_folder.delete',
+                'shared_document.view',
+                'shared_document.download',
             ],
             'pegawai' => [
                 'dashboard.view',
@@ -56,6 +62,12 @@ class RolePermissionSeeder extends Seeder
                 'dokumen.update',
                 'dokumen.delete',
                 'dokumen.download',
+                'document_folder.view',
+                'shared_document.view',
+                'shared_document.create',
+                'shared_document.update',
+                'shared_document.delete',
+                'shared_document.download',
             ],
             'bendahara' => [
                 'dashboard.view',
@@ -106,7 +118,7 @@ class RolePermissionSeeder extends Seeder
                 ->values()
                 ->all();
 
-            $role->permissions()->sync($permissionIds);
+            $role->permissions()->syncWithoutDetaching($permissionIds);
         }
     }
 }

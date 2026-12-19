@@ -58,6 +58,17 @@ class PermissionSeeder extends Seeder
             ['name' => 'users.delete', 'display_name' => 'Hapus Pengguna', 'description' => 'Menonaktifkan atau menghapus akun pengguna.'],
 
             ['name' => 'audit_log.view', 'display_name' => 'Lihat Riwayat Aktivitas', 'description' => 'Melihat log aktivitas sistem.'],
+
+            ['name' => 'document_folder.view', 'display_name' => 'Lihat Folder Dokumen Bersama', 'description' => 'Melihat daftar folder pada arsip dokumen bersama.'],
+            ['name' => 'document_folder.create', 'display_name' => 'Buat Folder Dokumen Bersama', 'description' => 'Membuat folder baru pada arsip dokumen bersama.'],
+            ['name' => 'document_folder.update', 'display_name' => 'Ubah Folder Dokumen Bersama', 'description' => 'Mengubah nama atau deskripsi folder dokumen bersama.'],
+            ['name' => 'document_folder.delete', 'display_name' => 'Hapus Folder Dokumen Bersama', 'description' => 'Menghapus folder kosong pada arsip dokumen bersama.'],
+
+            ['name' => 'shared_document.view', 'display_name' => 'Lihat Dokumen Bersama', 'description' => 'Melihat daftar dan detail dokumen bersama.'],
+            ['name' => 'shared_document.create', 'display_name' => 'Unggah Dokumen Bersama', 'description' => 'Mengunggah dokumen ke folder bersama.'],
+            ['name' => 'shared_document.update', 'display_name' => 'Ubah Dokumen Bersama', 'description' => 'Mengubah data dokumen bersama.'],
+            ['name' => 'shared_document.delete', 'display_name' => 'Hapus Dokumen Bersama', 'description' => 'Menghapus dokumen bersama.'],
+            ['name' => 'shared_document.download', 'display_name' => 'Unduh Dokumen Bersama', 'description' => 'Mengunduh file dokumen bersama.'],
         ];
 
         foreach ($permissions as $permission) {
